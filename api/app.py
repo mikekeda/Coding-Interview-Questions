@@ -13,7 +13,7 @@ CORS(app, resources={r"/*": {"origins": app.config.DOMAIN}})
 
 
 @app.listener("before_server_start")
-async def setup_db(_app, loop):
+async def setup_db(_app):
     _app.ctx.engine = create_async_engine(
         "postgresql+asyncpg://"
         f"{SANIC_CONFIG['DB_USER']}:{SANIC_CONFIG['DB_PASSWORD']}"
@@ -49,7 +49,7 @@ async def on_response(request: Request, response) -> None:
 
 
 @app.listener("after_server_stop")
-async def close_db(_app, loop):
+async def close_db(_app):
     # Dispose engine on server shutdown
     await _app.ctx.engine.dispose()
 
