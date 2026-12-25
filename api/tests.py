@@ -82,7 +82,7 @@ def setup_db_once():
     Base.metadata.drop_all(engine)
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_list_problems_no_filters():
     """
     Test GET /api/problems with no filters (default limit=20)
@@ -98,7 +98,7 @@ async def test_list_problems_no_filters():
     assert data["total"] == 2
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_list_problems_with_filters():
     """
     Test GET /api/problems with query params.
@@ -114,7 +114,7 @@ async def test_list_problems_with_filters():
         assert p["difficulty"] == "Easy"
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_get_problem_found():
     """
     Test GET /api/problems/<problem_id> where the problem exists.
@@ -126,7 +126,7 @@ async def test_get_problem_found():
     assert data["id"] == 1
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_get_problem_not_found():
     """
     Test GET /api/problems/<problem_id> for a non-existent problem.
@@ -136,7 +136,7 @@ async def test_get_problem_not_found():
     assert response.json["error"] == "Problem not found"
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_facets_no_filters():
     """
     Test GET /api/facets with no filters.
@@ -157,7 +157,7 @@ async def test_facets_no_filters():
     assert google_facet["count"] == 1
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_facets_with_filters():
     """
     Test GET /api/facets with filters.
@@ -175,7 +175,7 @@ async def test_facets_with_filters():
     assert easy_facet["count"] == 1
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_sitemap():
     """
     Test GET /sitemap.xml returns valid XML.
